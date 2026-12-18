@@ -30,3 +30,9 @@ target_sdk_version = 33
 
 [package.metadata.android.application]
 label = "Rookery"
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "rookery"
+path = "main.rs"
