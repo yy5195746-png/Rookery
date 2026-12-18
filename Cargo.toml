@@ -1,0 +1,32 @@
+[package]
+name = "rookery"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rookery"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "rookery"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29", features = ["android-native-activity"] }
+winit = { version = "0.30", features = ["android-native-activity"] }
+shakmaty = "0.27"
+
+[profile.dev]
+opt-level = 3
+
+[package.metadata.android]
+package = "com.rookery.app"
+build_targets = ["aarch64-linux-android"]
+apk_name = "Rookery"
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 33
+
+[package.metadata.android.application]
+label = "Rookery"
