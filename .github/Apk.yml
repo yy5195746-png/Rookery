@@ -1,0 +1,37 @@
+name: Build Android APK (Rust)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Set up JDK & Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK (replace with your project's build command)
+        run: |
+          echo "Add your cargo-apk / gradle / packaging command here"
+          ls -la
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rookery-apk
+          path: "**/*.apk"
+          if-no-files-found: warn
